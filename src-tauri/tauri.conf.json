@@ -1,20 +1,20 @@
 {
-  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "exile-nexus",
-  "version": "0.1.0",
-  "identifier": "com.tauri.dev",
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Exile Nexus",
+  "version": "1.0.0",
+  "identifier": "com.exilenexus.app",
   "build": {
-    "frontendDist": "../dist",
-    "devUrl": "http://localhost:5173",
     "beforeDevCommand": "npm run dev",
-    "beforeBuildCommand": "npm run build"
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
   },
   "app": {
     "windows": [
       {
-        "title": "exile-nexus",
-        "width": 800,
-        "height": 600,
+        "title": "Exile Nexus",
+        "width": 1280,
+        "height": 800,
         "resizable": true,
         "fullscreen": false
       }
@@ -26,15 +26,21 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "createUpdaterArtifacts": true,
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ],
-    "android": {
-      "debugApplicationIdSuffix": ".debug"
+    ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey":               "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEVCNzRENzk4RjUwQ0Q0MzgKUldRNDFBejFtTmQwNno1c0l3ZG5sQ1ZZaVFQZSt1ZVAwOHdyZW52cVpEaG9yOW5FelB6c0tkYXcK",
+      "endpoints": [
+        "https://github.com/<zludecke95>/exile-nexus/releases/latest/download/latest.json"
+      ]
     }
   }
 }
